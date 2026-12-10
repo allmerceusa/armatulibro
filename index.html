@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<meta name="theme-color" content="#132e4d" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Arma tu Libro" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <title>Arma tu Libro — Prueba</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -7551,6 +7559,16 @@ conectarQuejas();
 /* Enlace personal + guardado automático + respaldo: se activa al final,
    con toda la plataforma ya construida, para restaurar su trabajo. */
 iniciarGuardadoPersonal();
+</script>
+<script>
+/* App instalable (PWA): registra el service worker. No cambia nada
+   visible de la plataforma; solo permite instalarla en el teléfono
+   y abrirla sin conexión con la última versión guardada. */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/sw.js").catch(function () {});
+  });
+}
 </script>
 </body>
 </html>
